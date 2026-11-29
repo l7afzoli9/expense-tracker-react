@@ -1,13 +1,30 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import '../../styles/Login.css'
 import { useState } from 'react'
+import api from '../../api/axios'
+
 
 export default function Login() {
-  const[email, setEmail] = useState('')
-  const[psw, setPsw] = useState('')
+  const navigate = useNavigate()
+  const [psw, setPsw] = useState('')
+  const [email, setEmail] = useState('')
+  const [resError, setResError] = useState('')
 
-  function submit(e){
+  async function submit(e) {
     e.preventDefault()
+
+    try {
+      const res = await api.post('auth.php?action=login', {
+        email,
+        password: psw
+      })
+      console.log(res.data)
+        navigate('../Dashboard'); 
+    } catch(err) {
+      setResError(err.response?.data?.error || 'Login failed')
+    }
+
+
   }
 
   return (
@@ -20,14 +37,15 @@ export default function Login() {
         </div>
 
         <form className="auth-form" onSubmit={submit}>
+          {resError && <p style={{color : 'red', textAlign : 'center'}}>{resError}</p>}
           <div className="form-group">
             <label htmlFor="email">Email Address</label>
-            <input type="email" id="email" name="email" placeholder="name@example.com" required onChange={ e => setEmail(e.target.value)} />
+            <input type="email" id="email" name="email" placeholder="name@example.com" required onChange={e => setEmail(e.target.value)} />
           </div>
 
           <div className="form-group">
             <label htmlFor="psw">Password</label>
-            <input type="password" id="psw" name="psw" placeholder="Enter your password" required onChange={ e => setPsw(e.target.value)} />
+            <input type="password" id="psw" name="psw" placeholder="Enter your password" required onChange={e => setPsw(e.target.value)} />
           </div>
 
           <button type="submit" className="btn-submit">

@@ -1,8 +1,7 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import '../../styles/Signup.css'
 import { useState } from 'react'
 import api from '../../api/axios'
-import { useNavigate } from 'react-router-dom';
 
 export default function Signup() {
     const navigate = useNavigate();
@@ -22,7 +21,9 @@ export default function Signup() {
                 password: psw,
             })
             console.log(res.data)
-            navigate('/Login')
+            if (res.data.success) {
+                navigate('/login'); 
+            }
         } catch (err) {
             setResError(err.response?.data?.error || 'Registration failed')
         }
