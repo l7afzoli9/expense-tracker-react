@@ -7,11 +7,11 @@ export default defineConfig({
   server: {
     proxy: {
       '/api': {
-        target: 'http://localhost/expenses-tracker',
+        target: 'http://localhost/expenses-tracker-api',
         changeOrigin: true,
       },
       '/exports': {
-        target: 'http://localhost/expenses-tracker',
+        target: 'http://localhost/expenses-tracker-api',
         changeOrigin: true,
       },
     },

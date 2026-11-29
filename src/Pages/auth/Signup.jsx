@@ -2,22 +2,30 @@ import { Link } from 'react-router-dom'
 import '../../styles/Signup.css'
 import { useState } from 'react'
 import api from '../../api/axios'
+import { useNavigate } from 'react-router-dom';
 
 export default function Signup() {
-    const [user, setUser] = useState('')
-    const [email, setEmail] = useState('')
+    const navigate = useNavigate();
     const [psw, setPsw] = useState('')
     const [cpsw, setCpsw] = useState('')
+    const [name, setName] = useState('')
+    const [email, setEmail] = useState('')
+    const [resError, setResError] = useState('')
 
-    function submit(e) {
+    async function submit(e) {
         e.preventDefault()
-/*
-        try{
-            const res = await api.post('login.php', {
 
+        try {
+            const res = await api.post('auth.php?action=register', {
+                name,
+                email,
+                password: psw,
             })
+            console.log(res.data)
+            navigate('/Login')
+        } catch (err) {
+            setResError(err.response?.data?.error || 'Registration failed')
         }
-            */
     }
 
 
@@ -31,9 +39,12 @@ export default function Signup() {
                 </div>
 
                 <form className="auth-form" onSubmit={submit}>
+
+                    {resError && <p style={{ color: 'red', textAlign: 'center' }}>{resError}</p>}
+
                     <div className="form-group">
                         <label htmlFor="name">Full Name</label>
-                        <input type="text" id="name" name="name" placeholder="John Doe" required onChange={e => setUser(e.target.value)} />
+                        <input type="text" id="name" name="name" placeholder="John Doe" required onChange={e => setName(e.target.value)} />
                     </div>
 
                     <div className="form-group">
@@ -52,7 +63,7 @@ export default function Signup() {
                             onChange={e => {
                                 setCpsw(e.target.value)
                             }} />
-                            {cpsw && psw !== cpsw && <p style={{ color: 'red', marginTop : '6px' }}>Password doesn't match</p>}
+                        {cpsw && psw !== cpsw && <p style={{ color: 'red', marginTop: '6px' }}>Password doesn't match</p>}
                     </div>
 
                     <button type="submit" className="btn-submit">
